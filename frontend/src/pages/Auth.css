@@ -1,0 +1,158 @@
+/* ── 로그인·가입 공통 ─────────────────────────────────────── */
+
+/* 폼 자체는 스플릿 셸(AuthLayout)의 오른쪽 패널이 세로 중앙에 놓아준다.
+   여기서는 폭만 잡는다. */
+.bb-auth {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.bb-auth--narrow {
+  max-width: 380px;
+}
+
+.bb-auth__eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-eyebrow);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-slate);
+  margin-bottom: 16px;
+}
+
+.bb-auth__title {
+  font-size: 28px;
+  margin-bottom: 32px;
+}
+
+.bb-auth__steps {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.bb-auth__step {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--color-stone);
+}
+
+.bb-auth__step--active {
+  color: var(--color-ink);
+}
+
+.bb-auth__step-divider {
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--color-hairline);
+}
+
+.bb-auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bb-auth__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bb-auth__field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.bb-auth__field input {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--rounded-none);
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline-soft);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.bb-auth__field input:focus {
+  border-color: var(--color-ink);
+}
+
+.bb-auth__hint {
+  font-size: 12px;
+  color: var(--color-stone);
+}
+
+.bb-auth__section-title {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.bb-auth__section-desc {
+  font-size: 13px;
+  margin-bottom: 28px;
+  max-width: 40ch;
+}
+
+.bb-auth__error {
+  font-size: 13px;
+  color: var(--color-signal-danger);
+}
+
+.bb-auth__submit {
+  height: 46px;
+  border-radius: var(--rounded-full);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.bb-auth__submit:hover {
+  background: var(--color-ink-soft);
+}
+
+.bb-auth__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bb-auth__submit--ghost {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+}
+
+.bb-auth__submit--ghost:hover {
+  background: var(--color-hairline);
+  color: var(--color-ink);
+}
+
+.bb-auth__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.bb-auth__switch {
+  margin-top: 24px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.bb-auth__switch a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

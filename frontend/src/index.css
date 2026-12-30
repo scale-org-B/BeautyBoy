@@ -1,0 +1,263 @@
+/*
+  뷰티보이 디자인 토큰
+  ------------------------------------------------------------
+  진실 원천: 루트 DESIGN.md (front matter colors/typography/rounded/spacing).
+  Wave 0의 다크 차콜 + 황동(brass) 팔레트는 여기서 전면 폐기하고
+  DESIGN.md의 밝은 편집디자인 시스템(흰 캔버스 + 검정 잉크 + 무채색 사다리
+  + signal-* 5종)으로 교체한다.
+
+  주의: Wave 0 --ink(#15181b, 어두운 배경)와 DESIGN.md ink(#030303, 검정 글자)는
+  이름은 같지만 뜻이 반대다. 이 파일의 --color-ink는 DESIGN.md 기준 "글자색"이다.
+*/
+:root {
+  color-scheme: light;
+
+  /* ---- Colors: Brand & Accent ---- */
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+
+  /* ---- Colors: Text (neutral ladder) ---- */
+  --color-ink: #030303;
+  --color-ink-soft: #1a1a1a;
+  --color-graphite: #404040;
+  --color-slate: #676f7b;
+  --color-slate-soft: #727a85;
+  --color-mute: #6b7280;
+  --color-stone: #939393;
+  --color-ash: #999999;
+  --color-ash-soft: #b0b0b0;
+
+  /* ---- Colors: Surface ---- */
+  --color-canvas: #f7f7f7;
+  --color-surface: #ebebeb;
+  --color-canvas-warm: #fefefe;
+  --color-hairline: #e7eaf0;
+  --color-hairline-soft: #c9ccd1;
+  --color-surface-cool: #d0d4d4;
+  --color-scrim: #1a1a1a;
+  --color-footer: #030303;
+
+  /* ---- Colors: Semantic (뷰티보이 커머스 확장, signal-* 5종) ---- */
+  --color-signal-sale: #b42318;
+  --color-signal-danger: #b42318;
+  --color-signal-caution: #8a5300;
+  --color-signal-success: #146c43;
+  --color-signal-muted: #939393;
+
+  /* ---- 태그 팔레트 (DESIGN.md "태그 컬러" 표 그대로 — 여기가 코드 측 유일한 사본이다) ----
+     --tag-{slug}-bg   틴트 배경 (미선택 칩·선택된 피부타입 카드)
+     --tag-{slug}-ink  진한 글자 (미선택 칩 글자·카드 좌측 바·테두리)
+     --tag-{slug}-fill 반전 배경 (선택된 칩). 기본은 ink와 같은 값이고,
+                       흰 글자 대비 4.5:1 미달인 barrier·soothe만 한 단계 진한 값을 쓴다
+                       (DESIGN.md "선택 상태 — 색 반전"의 대비 보정 표).
+     소비자는 Tag.css(상품 태그 pill)와 SkinProfileFields.css(프로필 칩·카드) 둘뿐이고,
+     둘 다 hex를 다시 적지 않는다 — 값을 바꾸려면 DESIGN.md 표를 먼저 고치고 여기만 고친다. */
+  --tag-moisture-bg: #e0f2fe;    --tag-moisture-ink: #0369a1;    --tag-moisture-fill: #0369a1;
+  --tag-soothe-bg: #dcfce7;      --tag-soothe-ink: #15803d;      --tag-soothe-fill: #166534;
+  --tag-cleanse-bg: #dbeafe;     --tag-cleanse-ink: #1d4ed8;     --tag-cleanse-fill: #1d4ed8;
+  --tag-exfoliate-bg: #ffedd5;   --tag-exfoliate-ink: #c2410c;   --tag-exfoliate-fill: #c2410c;
+  --tag-sebum-bg: #ccfbf1;       --tag-sebum-ink: #0f766e;       --tag-sebum-fill: #0f766e;
+  --tag-uv-bg: #fef08a;          --tag-uv-ink: #854d0e;          --tag-uv-fill: #854d0e;
+  --tag-bright-bg: #ede9fe;      --tag-bright-ink: #6d28d9;      --tag-bright-fill: #6d28d9;
+  --tag-gentle-bg: #fce7f3;      --tag-gentle-ink: #be185d;      --tag-gentle-fill: #be185d;
+  --tag-anti-aging-bg: #fae8ff;  --tag-anti-aging-ink: #86198f;  --tag-anti-aging-fill: #86198f;
+  --tag-firm-bg: #ffe4e6;        --tag-firm-ink: #be123c;        --tag-firm-fill: #be123c;
+  --tag-antioxidant-bg: #fef3c7; --tag-antioxidant-ink: #b45309; --tag-antioxidant-fill: #b45309;
+  --tag-barrier-bg: #fef9c3;     --tag-barrier-ink: #a16207;     --tag-barrier-fill: #854d0e;
+  --tag-scalp-bg: #f5f5f4;       --tag-scalp-ink: #57534e;       --tag-scalp-fill: #57534e;
+  --tag-pore-bg: #cffafe;        --tag-pore-ink: #0e7490;        --tag-pore-fill: #0e7490;
+  --tag-trouble-bg: #fee2e2;     --tag-trouble-ink: #b91c1c;     --tag-trouble-fill: #b91c1c;
+  --tag-fresh-bg: #ecfeff;       --tag-fresh-ink: #155e75;       --tag-fresh-fill: #155e75;
+  --tag-dewy-bg: #eff6ff;        --tag-dewy-ink: #1e40af;        --tag-dewy-fill: #1e40af;
+  --tag-matte-bg: #f1f5f9;       --tag-matte-ink: #334155;       --tag-matte-fill: #334155;
+
+  /* 반전 배경 위의 글자 — 팔레트 전체가 공유하는 단일 값. */
+  --tag-on-fill: #ffffff;
+
+  /* ---- Typography: font stacks ----
+     abcNormal은 독점 서체라 한글 글리프가 없다. 라틴은 Inter, 한글은
+     Pretendard가 받는다 (DESIGN.md "한글 적용"). --font-mono은 폐기 —
+     이 시스템은 단일 산세리프 원칙(One face, every level)이라 모노스페이스가 없다.
+     실물은 이 파일이 아니라 index.html의 CDN <link>(Pretendard 동적 서브셋 +
+     Inter 가변 축)가 받는다. 이 주석과 index.html이 갈라지면 폰트가 조용히
+     폴백 스택(-apple-system 등)으로 떨어진다 — index.html도 같이 확인할 것. */
+  --font-body:
+    Inter, 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+
+  /* ---- Typography scale ----
+     원본 사양(라틴 전용)의 line-height 1.0 / -0.9~-1.2px 자간은 한글에서
+     자소가 잘리고 붙으므로 "한글 적용" 절 기준으로 조정한다:
+     디스플레이·헤딩 line-height 1.15~1.25, 자간은 -0.02em 상한, 본문 자간 0. */
+  /* 랜딩 워드마크 전용 상한 (DESIGN.md typography.display-hero) */
+  --fs-display-hero: 272px;
+
+  /* 랜딩 콘텐츠 칼럼 폭. 본문 페이지(1180px)보다 넓다 —
+     워드마크가 화면을 지배해야 하는 화면이라 칼럼을 따로 둔다. */
+  --landing-column: 1360px;
+
+  --fs-display: 112px;
+  --fw-display: 400;
+  /* 112px 한글은 1.2도 뜬다 — "한글 적용" 절이 허용하는 하한(1.15)을 쓴다. */
+  --lh-display: 1.15;
+  --ls-display: -0.02em;
+
+  --fs-display-sm: 72px;
+  --fw-display-sm: 400;
+  --lh-display-sm: 1.15;
+  --ls-display-sm: -0.02em;
+
+  --fs-heading-md: 36px;
+  --fw-heading-md: 400;
+  --lh-heading-md: 1.2;
+  --ls-heading-md: -0.02em;
+
+  --fs-heading-sm: 24px;
+  --fw-heading-sm: 400;
+  --lh-heading-sm: 1.2;
+  --ls-heading-sm: 0;
+
+  /* 헤더 내비 전용 (DESIGN.md typography.nav-link) */
+  --fs-nav-link: 18px;
+  --lh-nav-link: 1.4;
+
+  --fs-subtitle: 20px;
+  --fw-subtitle: 400;
+  --lh-subtitle: 1.3;
+  --ls-subtitle: 0;
+
+  /* 히어로 보조 카피 (DESIGN.md typography.body-lg) */
+  --fs-body-lg: 18px;
+  --lh-body-lg: 1.7;
+
+  --fs-body: 16px;
+  --fw-body: 400;
+  --lh-body: 1.5;
+  --ls-body: 0;
+
+  --fs-body-strong: 16px;
+  --fw-body-strong: 600;
+  --lh-body-strong: 1.5;
+  --ls-body-strong: 0;
+
+  --fs-body-tight: 16px;
+  --fw-body-tight: 400;
+  --lh-body-tight: 1.3;
+  --ls-body-tight: 0;
+
+  --fs-link-sm: 14px;
+  --fw-link-sm: 600;
+  --lh-link-sm: 1.43;
+  --ls-link-sm: 0;
+
+  --fs-meta: 13px;
+  --fw-meta: 400;
+  --lh-meta: 1.3;
+  --ls-meta: 0;
+
+  --fs-eyebrow: 14px;
+  --fw-eyebrow: 500;
+  --lh-eyebrow: 1.43;
+  --ls-eyebrow: 0.35px;
+
+  --fs-micro-caps: 11px;
+  --fw-micro-caps: 450;
+  --lh-micro-caps: 1.3;
+  --ls-micro-caps: 0.2px;
+
+  --fs-button: 14px;
+  --fw-button: 600;
+  --lh-button: 1.43;
+  --ls-button: 0;
+
+  /* ---- Rounded ---- */
+  --rounded-none: 0px;
+  --rounded-xs: 4px;
+  --rounded-sm: 6px;
+  --rounded-md: 8px;
+  --rounded-lg: 12px;
+  --rounded-xl: 16px;
+  --rounded-full: 9999px;
+
+  /* ---- Spacing ---- */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-section: 64px;
+  --space-section-lg: 96px;
+
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font: var(--fs-body)/var(--lh-body) var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 한글은 어절 중간에서 끊기면 안 된다(Wave 0 히어로 줄바꿈 결함의 근본 원인).
+   긴 URL·영문 토큰은 word-break가 못 끊으므로 overflow-wrap으로 보완한다. */
+html {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-body);
+  font-weight: var(--fw-heading-md);
+  line-height: var(--lh-heading-md);
+  letter-spacing: var(--ls-heading-md);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  color: var(--color-graphite);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* 접근성: 키보드 포커스 표시는 항상 유지 */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

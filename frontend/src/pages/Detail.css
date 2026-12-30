@@ -1,0 +1,117 @@
+/* 상세 페이지 — 헤더(이미지+정보) + 성분 배지 + 탭. DESIGN.md 6장 상세 화면. */
+.bb-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding: var(--space-lg);
+  /* 첫 화면에 이미지와 구매 정보가 함께 들어와야 한다 — 콘텐츠 폭을 가둔다. */
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.bb-detail__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .bb-detail__header {
+    /* 이미지 560px 상한 + 구매 정보 480px 상한. 이미지가 원본 비율대로 무한정 커지지 않게 한다. */
+    grid-template-columns: minmax(0, 560px) minmax(0, 480px);
+    justify-content: start;
+    gap: var(--space-xxl);
+    align-items: start;
+  }
+}
+
+.bb-detail__media {
+  aspect-ratio: 1 / 1;
+  background: var(--color-surface);
+  overflow: hidden;
+  border-radius: var(--rounded-md);
+}
+
+.bb-detail__image {
+  width: 100%;
+  height: 100%;
+  /* 용기가 잘리지 않도록 contain — 남는 여백은 media의 surface가 받는다. */
+  object-fit: contain;
+  display: block;
+}
+
+.bb-detail__image--placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-surface-cool);
+}
+
+.bb-detail__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.bb-detail__brand {
+  margin: 0;
+  color: var(--color-stone);
+  font-size: var(--fs-meta);
+}
+
+.bb-detail__name {
+  margin: 0;
+  font-size: var(--fs-heading-sm);
+  font-weight: var(--fw-heading-sm);
+  color: var(--color-ink);
+}
+
+/* 한 줄 평 — 상품명 다음으로 먼저 읽히도록 본문보다 한 단 키우고 ink에 가깝게 둔다. */
+.bb-detail__summary {
+  margin: 0;
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-body-lg);
+  color: var(--color-graphite);
+}
+
+/* 태그 pill 줄 — 한 줄 평 바로 아래, 별점 위. 전부 표시(제한 없음), EFFECT→PROPERTY→TEXTURE
+   정렬은 Detail.tsx에서 하고 여기서는 줄바꿈만 허용한다. */
+.bb-detail__tags {
+  display: flex;
+  gap: var(--space-xxs);
+  flex-wrap: wrap;
+}
+
+.bb-detail__badges {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.bb-detail__cta {
+  margin-top: var(--space-sm);
+  /* 구매 영역 폭을 꽉 채우는 단일 행동. 높이는 기획 사양 52~56px. */
+  width: 100%;
+  min-height: 52px;
+}
+
+/* {typography.meta} / graphite — 카드 위 보조 텍스트 최저선 */
+.bb-detail__option-hint {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--color-graphite);
+  word-break: keep-all;
+}
+
+.bb-detail__error {
+  padding: var(--space-lg);
+  color: var(--color-graphite);
+}
+
+/* 성분 판정 고지 — 단정적 표현 회피, 한계 명시(설계 §0.6/§15). */
+.bb-detail__disclaimer {
+  margin: 0;
+  max-width: 68ch;
+  font-size: var(--fs-meta);
+  color: var(--color-stone);
+}

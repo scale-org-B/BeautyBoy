@@ -1,0 +1,70 @@
+# 로컬 전용 설정/시크릿
+application-local.yml
+.env
+.env.local
+
+# Node
+node_modules/
+
+# 빌드 산출물
+build/
+
+# 브레인스토밍 비주얼 컴패니언 세션 (superpowers)
+.superpowers/
+
+# 성분 파이프라인 원본 API 캐시(재현 가능, 커밋 불필요)
+tools/ingredient_pipeline/.cache/
+
+# k6 분산 부하 모형용 goods/option 쌍 목록(SQL로 재현 가능, 커밋 불필요)
+tools/loadtest/pairs.json
+
+# macOS
+.DS_Store
+
+# 분석용 원본 데이터셋(추적 안 함 — 파이프라인은 API에서 받는다)
+cosmetics.csv
+*.pdf
+
+# Claude Code 로컬 설정·작업용 worktree (스킬은 .claude/skills/ 만 추적)
+.claude/settings.local.json
+.claude/worktrees/
+
+# 개인 메모
+일어나서 다시 할 것.txt
+
+# 로컬 전용 작업 문서 — 원격 저장소에서는 정리했고 로컬에서만 유지 (히스토리 178cb84 이전 참조)
+docs/plans/
+docs/superpowers/
+docs/adr/
+docs/loadtest/
+# 웨이브 검증 근거(기동 로그·스크린샷·쿼리 출력) — 작업 기록이지 산출물이 아니다
+docs/verification/
+docs/2026-07-25-흐름-추천-설계메모.md
+docs/남성_화장품_상품상세페이지_UX_기획.md
+docs/상품상세페이지_성분패널_UI_리뷰.md
+화장품_성분_주의도_점수_설계.md
+
+# 데모 영상 원본(mov) — README용 GIF는 docs/demo에 커밋됨
+BeautyBoy Video/
+
+# Claude Code 개발 워크플로 문서 — 로컬 전용
+CLAUDE.md
+DESIGN.md
+.claude/
+
+# 로컬 전용 — 블로그 원고·스크린샷·에셋 출처·개발 스크립트 (원격에는 docs/demo만)
+# tools/recsys(개인화 v3 학습 파이프라인)는 예외로 추적한다. Wave B가 여기에 시드 생성기·
+# 학습표 빌더·학습 스크립트·게이트를 넣는데, 버전 관리 밖에 두면 되돌릴 커밋이 없다.
+tools/*
+!tools/recsys/
+tools/recsys/.venv/
+tools/recsys/**/__pycache__/
+tools/recsys/**/.pytest_cache/
+# 파이프라인 생성물(make로 언제든 다시 만든다. 크고 매 실행마다 바뀐다)
+tools/recsys/data/raw/
+tools/recsys/data/seed_v3.sql
+tools/recsys/data/train.csv
+tools/recsys/out/
+docs/blog/
+docs/screenshots/
+docs/asset-credits.md

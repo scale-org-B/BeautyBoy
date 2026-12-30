@@ -1,0 +1,39 @@
+/* 짧은 화면에서도 푸터가 하단에 붙도록 — __main의 flex: 1 1 auto가 이를 전제한다. */
+.bb-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.bb-layout__main {
+  flex: 1 1 auto;
+}
+
+/* 지연 로딩 라우트 폴백 — 화면 안쪽 여백만 준다. 형태(비율·라운드·색)는 Skeleton 자체 규칙. */
+.bb-layout__fallback {
+  margin: var(--space-lg);
+}
+
+.bb-skip-link {
+  position: absolute;
+  left: var(--space-sm);
+  top: calc(-1 * var(--space-xxl));
+  z-index: 100;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--rounded-sm);
+  font: var(--fw-button) var(--fs-button) / 1.43 var(--font-body);
+  transition: top 0.15s ease;
+}
+
+.bb-skip-link:focus {
+  top: var(--space-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-skip-link {
+    transition: none;
+  }
+}

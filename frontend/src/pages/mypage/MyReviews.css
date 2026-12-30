@@ -1,0 +1,162 @@
+.bb-my-reviews__error {
+  padding: var(--space-lg) 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-signal-danger);
+}
+
+.bb-my-reviews__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.bb-my-reviews__item {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.bb-my-reviews__thumb-link {
+  flex-shrink: 0;
+}
+
+.bb-my-reviews__thumb {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  background: var(--color-surface-cool);
+}
+
+.bb-my-reviews__body {
+  /* .bb-my-reviews__item(row)의 다른 자식(flex-shrink:0 썸네일)과 짝지어 나머지 폭을 명시적으로
+     차지하게 한다. 리뷰 본문 텍스트의 max-content 폭이 커서 flex-shrink만으로도 실제로는
+     남은 폭을 채워왔지만(round 3 리뷰가 지적한 mypage 전역 재점검 대상), 콘텐츠 길이에
+     의존하지 않도록 flex:1을 명시해 같은 계열의 잠재 결함을 방지한다. */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  min-width: 0;
+}
+
+.bb-my-reviews__goods-name {
+  font-size: var(--fs-body-strong);
+  font-weight: var(--fw-body-strong);
+  color: var(--color-ink);
+}
+
+.bb-my-reviews__meta {
+  display: flex;
+  gap: var(--space-sm);
+  font-size: var(--fs-meta);
+  color: var(--color-stone);
+}
+
+.bb-my-reviews__content {
+  margin: var(--space-xxs) 0 0;
+  font-size: var(--fs-body);
+  color: var(--color-graphite);
+}
+
+.bb-my-reviews__helpful {
+  margin: 0;
+  font-size: var(--fs-meta);
+  color: var(--color-stone);
+}
+
+.bb-my-reviews__actions {
+  display: flex;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+/* 인라인 편집 — 모달 대신 항목 자리에서 그대로 열린다. 별점은 ReviewForm과 같은 형태. */
+.bb-my-reviews__edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-xxs);
+}
+
+.bb-my-reviews__edit-stars {
+  display: flex;
+  gap: var(--space-xxs);
+}
+
+.bb-my-reviews__edit-star {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--color-hairline-soft);
+  cursor: pointer;
+}
+
+.bb-my-reviews__edit-star--active {
+  color: var(--color-ink);
+}
+
+.bb-my-reviews__edit-star:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.bb-my-reviews__edit-label {
+  font-size: var(--fs-meta);
+  color: var(--color-stone);
+}
+
+.bb-my-reviews__edit-textarea {
+  min-height: 96px;
+  padding: var(--space-sm) 0;
+  border: none;
+  border-bottom: 1px solid var(--color-hairline-soft);
+  background: none;
+  font: var(--fs-body)/var(--lh-body) var(--font-body);
+  color: var(--color-ink);
+  resize: vertical;
+  word-break: keep-all;
+}
+
+.bb-my-reviews__edit-textarea:focus-visible {
+  outline: none;
+  border-bottom-color: var(--color-ink);
+}
+
+.bb-my-reviews__edit-actions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+/* 삭제 확인 — window.confirm 대신 같은 자리에서 바뀌는 인라인 문구. 배경을 signal 색으로
+   칠하지 않는다(액센트는 배경으로 쓰지 않는다는 규칙, DESIGN.md). */
+.bb-my-reviews__delete-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.bb-my-reviews__delete-confirm-text {
+  margin: 0;
+  font-size: var(--fs-body);
+  color: var(--color-ink);
+  word-break: keep-all;
+}
+
+.bb-my-reviews__delete-confirm-actions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+@media (max-width: 900px) {
+  .bb-my-reviews__thumb {
+    width: 64px;
+    height: 64px;
+  }
+}

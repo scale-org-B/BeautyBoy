@@ -1,0 +1,381 @@
+.bb-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--color-canvas);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+/* 랜딩 전용: 검정 히어로 위에 투명하게 겹쳐 올린다.
+   흰 바가 그대로 얹히면 첫 화면이 두 조각으로 잘려 보인다. */
+.bb-header--overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: transparent;
+  border-bottom: none;
+}
+
+.bb-header--overlay .bb-header__nav-link,
+.bb-header--overlay .bb-header__logout {
+  color: var(--color-on-primary);
+}
+
+/* 앱(로그인 이후) 헤더는 검정 솔리드 — 온보딩·로그인의 검정을 상단에서 이어받아
+   밝기 계단(검정 헤더 → 흰 콘텐츠)의 첫 단을 만든다. */
+.bb-header--dark {
+  background: var(--color-primary);
+  border-bottom: none;
+}
+
+.bb-header--dark .bb-header__logo,
+.bb-header--dark .bb-header__nav-link,
+.bb-header--dark .bb-header__nav-link--member,
+.bb-header--dark .bb-header__logout {
+  color: var(--color-on-primary);
+}
+
+.bb-header--dark .bb-header__nav-link:hover,
+.bb-header--dark .bb-header__logout:hover {
+  color: var(--color-ash-soft);
+}
+
+/* 검정 위 검색 자리는 반투명 유리로 */
+.bb-header--dark .bb-header__search {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--color-ash-soft);
+}
+
+/* 장바구니 카운트는 검정 헤더 위에서 반전(흰 알약 + 검정 숫자) */
+.bb-header--dark .bb-header__cart-count {
+  background: var(--color-on-primary);
+  color: var(--color-primary);
+}
+
+.bb-header--dark .bb-header__auth-skeleton {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.bb-landing-nav {
+  display: flex;
+  align-items: center;
+  /* 레퍼런스는 항목 간격이 글자폭의 0.7배쯤 된다 — lg(24px)로는 붙어 보인다 */
+  gap: var(--space-xl);
+}
+
+/* 전 항목이 실제 링크다 — 호버 피드백을 기본 스타일로 합쳤다(과거 Login 전용 --link modifier) */
+.bb-landing-nav__item {
+  font-family: var(--font-body);
+  font-size: var(--fs-nav-link);
+  line-height: var(--lh-nav-link);
+  color: var(--color-on-primary);
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.bb-landing-nav__item:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  /* 좁은 화면에서는 내비를 접는다 — 로고와 겹쳐 읽을 수 없게 된다 */
+  .bb-landing-nav {
+    display: none;
+  }
+}
+
+/* 검색 자리는 검정 위에서 반투명 유리처럼 */
+.bb-header--overlay .bb-header__search {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--color-on-primary);
+}
+
+.bb-header__bar {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* 랜딩 바는 히어로 칼럼과 같은 폭. 좌측에는 아무것도 없다(브랜드명은 히어로
+   정중앙 워드마크가 말한다) — 내비만 오른쪽 끝에 붙인다.
+   (기본 .bb-header__bar 뒤에 와야 max-width가 덮이지 않는다) */
+.bb-header__bar--landing {
+  max-width: var(--landing-column);
+  justify-content: flex-end;
+  gap: var(--space-lg);
+}
+
+@media (max-width: 768px) {
+  /* 히어로 __inner의 좁은 화면 패딩(space-md)과 같은 값이어야 왼쪽 끝이 계속 맞는다 */
+  .bb-header__bar--landing {
+    padding: 0 var(--space-md);
+  }
+}
+
+.bb-header__logo {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+
+/* 우측 내비 안의 첫 묶음. 부모(.bb-header__nav)의 gap과 같은 값이라 시각적으로는
+   한 줄로 이어 보이고, 좁은 화면에서는 이 묶음만 통째로 접힌다. */
+.bb-header__primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* 다크 헤더에서 nav-link 기본색이 이미 on-primary이므로, 현재 위치는 굵기로만 구분한다 */
+.bb-header__primary-nav .bb-header__nav-link[aria-current='page'] {
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  /* 좁은 화면에서는 검색바를 지키고 주요 메뉴를 접는다 — 로고·검색·장바구니가 우선이다 */
+  .bb-header__primary-nav {
+    display: none;
+  }
+}
+
+.bb-header__search {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--rounded-xs);
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline-soft);
+  color: var(--color-stone);
+  max-width: 480px;
+}
+
+.bb-header__search svg {
+  flex: 0 0 auto;
+  opacity: 0.7;
+}
+
+/* 입력은 테두리·배경을 갖지 않는다 — 감싸는 form(.bb-header__search)이 이미 그 껍데기다.
+   입력에도 배경을 주면 검정 헤더 위에서 알약 안에 또 알약이 생긴다. */
+.bb-header__search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  /* DESIGN.md "한글 적용": 16px 이하 본문 자간은 0이다 — 음수 자간은 디스플레이 크기 전용. */
+  letter-spacing: 0;
+  color: inherit;
+}
+
+.bb-header__search-input::placeholder {
+  color: var(--color-stone);
+}
+
+/* 검색 입력 자체의 포커스 링은 지우고, 껍데기인 form에 링을 옮겨 그린다 —
+   포커스 위치가 알약 전체로 보여야 어디에 타이핑하는지가 분명하다. */
+.bb-header__search-input:focus {
+  outline: none;
+}
+
+.bb-header__search:focus-within {
+  border-color: var(--color-ink);
+}
+
+.bb-header--dark .bb-header__search:focus-within {
+  border-color: var(--color-on-primary);
+}
+
+.bb-header--dark .bb-header__search-input::placeholder {
+  color: var(--color-ash-soft);
+}
+
+/* 브라우저 기본 검색 취소 버튼(WebKit)은 검정 헤더 위에서 잘 보이지 않고 폭만 먹는다. */
+.bb-header__search-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.bb-header__nav {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.bb-header__nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* §2 결정 7: 18px 높이였던 히트영역을 세로 패딩으로 44px까지 넓힌다. 폰트 크기는 그대로다.
+     min-height는 패딩만으로 반올림 오차가 생겨도 44px 미만으로 떨어지지 않게 하는 안전판. */
+  padding: var(--space-sm) 0;
+  min-height: 44px;
+  color: var(--color-ink-soft);
+  transition: color 0.15s ease;
+}
+
+.bb-header__nav-link:hover {
+  color: var(--color-ink);
+}
+
+.bb-header__nav-link--member {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.bb-header__logout {
+  font-family: var(--font-body);
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-ink-soft);
+  background: none;
+  border: none;
+  /* §2 결정 7: nav-link와 같은 이유로 44px 히트영역을 세로 패딩으로 확보한다. */
+  padding: var(--space-sm) 0;
+  min-height: 44px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.bb-header__logout:hover {
+  color: var(--color-ink);
+}
+
+.bb-header__auth-skeleton {
+  display: inline-block;
+  width: 56px;
+  height: 16px;
+  border-radius: var(--rounded-xs);
+  background: var(--color-hairline);
+}
+
+.bb-header__cart-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--rounded-full);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  .bb-header__bar {
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  /* 좁은 화면에서 검색을 숨기지 않는다 — 여기서 사라지면 모바일에는 검색 진입점이
+     아예 없다(햄버거 시트에도 검색은 넣지 않는다). 폭만 줄이고 남긴다. */
+  .bb-header__search {
+    padding: 0 10px;
+  }
+
+  /* iOS는 16px 미만 입력에 포커스가 가면 화면을 확대한다(DESIGN.md 본문 최소 크기 주석과
+     같은 이유) — 헤더가 통째로 튀는 것을 막으려고 모바일에서만 16px로 올린다. */
+  .bb-header__search-input {
+    font-size: 16px;
+  }
+
+  .bb-header__nav {
+    gap: 10px;
+    font-size: 12px;
+  }
+}
+
+/* ── 모바일 햄버거 메뉴 (§2 결정 6) ──────────────────────────
+   .bb-header__primary-nav(위)와 .bb-landing-nav(위)의 기존 display:none 규칙은
+   그대로 둔다 — 그 규칙이 접는 쪽이고, 여기는 펼치는 수단을 새로 붙이는 쪽이다. */
+.bb-header__menu-toggle {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  /* WCAG 44×44 최소 타깃 — 스페이싱 토큰이 아니라 접근성 기준값이다(DESIGN.md Touch Targets). */
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.bb-header--dark .bb-header__menu-toggle,
+.bb-header--overlay .bb-header__menu-toggle {
+  color: var(--color-on-primary);
+}
+
+@media (max-width: 768px) {
+  /* 상단바 우측 끝, 장바구니·계정 오른쪽 — DOM 순서(nav 다음)가 이미 그 위치를 만든다. */
+  .bb-header__menu-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 44px 버튼이 새로 상단바에 들어오면서, 검색 자리(아직 비활성 placeholder — 실제 검색은
+     이 태스크 범위 밖)까지 더하면 390px 폭에서 가로 오버플로가 난다. 로고·장바구니·계정·
+     햄버거가 전부 실제 기능이고 검색은 자리만 있는 상태이므로, 폭이 가장 좁아 늘어설 곳이
+     없는 구간에서는 검색을 접어 햄버거가 화면 안에 들어오게 한다. */
+  .bb-header__search {
+    display: none;
+  }
+}
+
+/* 상단바 바로 아래로 펼치는 시트. 오버레이 없음 — 바깥 클릭으로 닫지 않는 설계와 짝이다.
+   흰 캔버스 + 검정 잉크만 쓴다(signal-*을 배경으로 칠하지 않는다). */
+.bb-header__sheet {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-canvas);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+@media (min-width: 769px) {
+  .bb-header__sheet {
+    display: none;
+  }
+}
+
+.bb-header__sheet .bb-header__nav-link {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  padding: var(--space-sm) var(--space-lg);
+  border-bottom: 1px solid var(--color-hairline);
+  /* 시트는 항상 흰 배경이라, 다크/오버레이 헤더의 on-primary 오버라이드보다 우선해야 한다 —
+     이 파일 안에서 이 규칙 다음에 오는 선택자가 없도록 맨 뒤에 둔다. */
+  color: var(--color-ink);
+}
+
+.bb-header__sheet .bb-header__nav-link:last-child {
+  border-bottom: none;
+}
+
+.bb-header__sheet .bb-header__nav-link:hover {
+  color: var(--color-graphite);
+}
